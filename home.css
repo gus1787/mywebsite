@@ -1,14 +1,19 @@
 /* The home page only. The other pages use styles.css. */
 :root{color-scheme:dark;--ink:#f5f1e8;--soft:#bdb6aa;--night:#000;--crimson:#a5152d;--crimson-dark:#86101f;--amber:#f0b878;--line:rgba(245,241,232,.22)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--night);color:var(--ink);font:1rem/1.5 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{position:relative;margin:0;background:var(--night);color:var(--ink);font:1rem/1.5 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,p,ol{margin:0;padding:0}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 
 /* Phones and upright tablets: the jet sits on top and fades into the text. */
-.home{min-height:100vh;min-height:100svh;display:grid;align-content:space-between;gap:20px;padding:50vw 16px 8px;
-  background:linear-gradient(transparent 60%,var(--night)) top/100% 55.4vw no-repeat,url(/hangar-small.webp) top/100% auto no-repeat}
+.home{min-height:100vh;min-height:100svh;display:grid;align-content:space-between;gap:20px;padding:50vw 16px 8px}
+.scene{position:absolute;z-index:-1;inset:0 0 auto;height:55.4vw;overflow:hidden}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--night))}
+.picture{height:100%;background:url(/hangar-small.webp) top/100% auto no-repeat;transform-origin:50% 60%;animation:drift 16s ease-in-out infinite alternate}
+.picture canvas{position:absolute}
+@keyframes drift{to{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.picture{animation:none}}
 
 h1{font:800 3rem/1.05 Manrope,sans-serif;letter-spacing:-.04em}
 .role{margin-top:4px;color:var(--amber);font-weight:600}
@@ -38,8 +43,10 @@ h2{font:600 .875rem/1.43 "DM Sans",sans-serif;color:var(--soft)}
 }
 /* Computers: the jet is on the right and the words stay on the dark left side. */
 @media(min-width:1000px) and (min-aspect-ratio:11/10){
-  .home{padding:32px 32px 20px max(32px,6vw);align-content:space-evenly;gap:16px;
-    background:linear-gradient(90deg,var(--night) 38%,transparent 60%),url(/hangar.webp) right/cover no-repeat}
+  .home{padding:32px 32px 20px max(32px,6vw);align-content:space-evenly;gap:16px}
+  .scene{height:100%}
+  .scene::after{background:linear-gradient(90deg,var(--night) 38%,transparent 60%)}
+  .picture{background:url(/hangar.webp) right/cover no-repeat;transform-origin:80% 55%}
   .home>*{width:min(560px,42vw)}
   h1{font-size:clamp(3.5rem,5.6vw,5.5rem)}
   .role{margin-top:8px;font-size:1.125rem}
