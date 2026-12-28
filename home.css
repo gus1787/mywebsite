@@ -11,7 +11,9 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 .scene{position:absolute;z-index:-1;inset:0 0 auto;height:55.4vw;overflow:hidden}
 .scene::after{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--night))}
 .picture{--wide:url(/hangar.webp);--small:url(/hangar-small.webp);position:absolute;inset:0;background:var(--night) var(--small) top/100% auto no-repeat;transform-origin:50% 60%;animation:drift 16s ease-in-out infinite alternate}
-.picture[hidden],.swap[hidden]{display:none}
+.swap[hidden],.toggle .play,.toggle.paused .pause{display:none}
+.toggle.paused .play{display:inline}
+.scene.paused .picture{animation-play-state:paused}
 .picture canvas{position:absolute}
 @keyframes drift{to{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.picture{animation:none}}
