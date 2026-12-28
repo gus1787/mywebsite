@@ -15,12 +15,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/home.css">
-  <script type="module" src="/hangar.js"></script>
   <script type="module" src="/backgrounds.js"></script>
   <title>Gus Phillips | Data Engineer</title>
 </head>
 <body>
-  <div class="scene" aria-hidden="true"><div class="picture"><canvas></canvas></div></div>
+  <div class="scene" aria-hidden="true"><div class="picture"></div></div>
   <main class="home">
     <section class="intro">
       <h1>Gus Phillips</h1>
@@ -53,6 +52,7 @@
   </main>
   <div class="swap" role="group" aria-label="Background picture" hidden>
     <button type="button" value="-1" aria-label="Previous background"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="toggle" aria-label="Pause the background"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M9 6l9 6-9 6z"/></svg></button>
     <button type="button" value="1" aria-label="Next background"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </body>
