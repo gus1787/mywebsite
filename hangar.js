@@ -140,6 +140,7 @@ function frame(ms) {
 
 function start() {
   cancelAnimationFrame(running);
+  if (!scene.clientWidth) return; // another background is showing
   place();
   if (still.matches) ctx.clearRect(0, 0, canvas.width, canvas.height);
   else running = requestAnimationFrame(frame);

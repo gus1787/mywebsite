@@ -9,8 +9,9 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 /* Phones and upright tablets: the jet sits on top and fades into the text. */
 .home{min-height:100vh;min-height:100svh;display:grid;align-content:space-between;gap:20px;padding:50vw 16px 8px}
 .scene{position:absolute;z-index:-1;inset:0 0 auto;height:55.4vw;overflow:hidden}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--night))}
-.picture{height:100%;background:url(/hangar-small.webp) top/100% auto no-repeat;transform-origin:50% 60%;animation:drift 16s ease-in-out infinite alternate}
+.scene::after{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--night))}
+.picture{--wide:url(/hangar.webp);--small:url(/hangar-small.webp);position:absolute;inset:0;background:var(--night) var(--small) top/100% auto no-repeat;transform-origin:50% 60%;animation:drift 16s ease-in-out infinite alternate}
+.picture[hidden],.swap[hidden]{display:none}
 .picture canvas{position:absolute}
 @keyframes drift{to{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.picture{animation:none}}
@@ -37,6 +38,12 @@ h2{font:600 .875rem/1.43 "DM Sans",sans-serif;color:var(--soft)}
 .projects a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--line)}
 .projects a:hover{text-decoration-color:currentColor}
 
+.swap{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.swap button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(0,0,0,.6);color:var(--ink);cursor:pointer}
+.swap button:hover{border-color:var(--ink)}
+.swap button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.swap svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 @media(min-width:600px){
   .home{padding-inline:24px}
   .projects h2{flex-basis:auto}
@@ -46,7 +53,8 @@ h2{font:600 .875rem/1.43 "DM Sans",sans-serif;color:var(--soft)}
   .home{padding:32px 32px 20px max(32px,6vw);align-content:space-evenly;gap:16px}
   .scene{height:100%}
   .scene::after{background:linear-gradient(90deg,var(--night) 38%,transparent 60%)}
-  .picture{background:url(/hangar.webp) right/cover no-repeat;transform-origin:80% 55%}
+  .picture{background:var(--night) var(--wide) right/cover no-repeat;transform-origin:80% 55%}
+  .swap{top:auto;right:32px;bottom:24px}
   .home>*{width:min(560px,42vw)}
   h1{font-size:clamp(3.5rem,5.6vw,5.5rem)}
   .role{margin-top:8px;font-size:1.125rem}
